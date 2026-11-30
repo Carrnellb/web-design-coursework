@@ -5,16 +5,18 @@
         Assignment: SDC260 3.5 Performance Assessment - Flow Control
         Author: Carrnell Baskerville
         Date: November 29, 2026
-        Purpose: Structure for the Greenway Park Trail Recommender page.
-                 It links the provided stylesheet and the script, holds the
-                 trail card grid, and adds the Trail Finder form whose result
-                 appears in the Results aside.
+        Purpose: Structure for the Greenway Park Trail Recommender. This page
+                 links the park stylesheet and script, holds the empty trail
+                 grid that the JavaScript loop fills, and provides the trail
+                 finder form (pets and hiking level) with a results area.
     -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Greenway Park Trail Recommender</title>
-    <!-- Link the external stylesheet and the external JavaScript file -->
+
+    <!-- Link the external stylesheet -->
     <link rel="stylesheet" href="PA_Flow-Control_StarterFile.css">
+    <!-- Link the external JavaScript file; defer runs it after the HTML has loaded -->
     <script src="PA_Flow-Control_StarterFile.js" defer></script>
 </head>
 
@@ -44,7 +46,7 @@
             </p>
         </section>
 
-        <!-- TRAIL LIST -->
+        <!-- TRAIL LIST (cards are added by the loop in the script file) -->
         <section id="trails">
             <h2>Available Trails</h2>
             <section id="trailContainer" class="grid"></section>
@@ -54,18 +56,18 @@
         <section id="recommendation">
             <h2>Trail Finder</h2>
 
-            <!-- TRAIL RECOMMENDATION FORM -->
+            <!-- Trail recommendation form: pet radio buttons, hiking level dropdown, submit button -->
             <form id="trailForm">
-                <!-- Radio buttons: is the visitor bringing pets? -->
                 <fieldset>
                     <legend>Are you bringing pets?</legend>
-                    <input type="radio" id="petsYes" name="pets" value="yes">
-                    <label for="petsYes">Yes</label>
-                    <input type="radio" id="petsNo" name="pets" value="no">
-                    <label for="petsNo">No</label>
+                    <label for="petsYes">
+                        <input type="radio" id="petsYes" name="pets" value="yes"> Yes
+                    </label>
+                    <label for="petsNo">
+                        <input type="radio" id="petsNo" name="pets" value="no"> No
+                    </label>
                 </fieldset>
 
-                <!-- Dropdown: hiking experience level -->
                 <label for="experience">Hiking experience level</label>
                 <select id="experience" name="experience">
                     <option value="">-- Select your level --</option>
@@ -74,10 +76,10 @@
                     <option value="high">High</option>
                 </select>
 
-                <!-- Submit button -->
                 <button type="submit">Find My Trail</button>
             </form>
 
+            <!-- Results area: the recommended trail is written here -->
             <aside id="result" aria-live="polite">
                 <p>Choose your options and select Find My Trail to see a recommendation.</p>
             </aside>
