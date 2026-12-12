@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<!--
+			Assignment: SDC260 5.4 Performance Assessment - Launch Day
+			Author: Carrnell Baskerville
+			Date: December 12, 2026
+			Purpose: Markup for the Satellite Uplink Command Center page. It lays out the
+			         hero banner, the Connection Status cards and the Satellite Systems cards
+			         (Refresh Telemetry button, Local Host Name, Communication Port,
+			         Transmission Protocol and Last Time Launched). Opened as a static file the
+			         page stays in Ground Standby Mode; launched through VS Code Live Preview
+			         it switches to Uplink Mode.
+		-->
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Satellite Uplink Command Center</title>
+
+		<!-- Links to the external stylesheet and script file -->
+		<link rel="stylesheet" href="PA_Launch-Day_StarterFile.css">
+		<script src="PA_Launch-Day_StarterFile.js" defer></script>
+	</head>
+	<body>
+		<header>
+			<h1> Satellite Uplink Command Center </h1>
+			<nav aria-label="Primary">
+				<ul>
+					<li><a href="#hero"> Command </a></li>
+					<li><a href="#systems"> Systems </a></li>
+					<li><a href="#mission"> Mission </a></li>
+				</ul>
+			</nav>
+		</header>
+		<main>
+			<!-- Hero: the script rewrites this text when Uplink Mode is active -->
+			<section id="hero" aria-live="polite">
+				<p id="modeBadge" class="mode-badge"> Ground Standby Mode </p>
+				<h2 id="heroTitle"> GROUND STANDBY </h2>
+				<p id="heroText"> Awaiting Uplink Authorization... </p>
+			</section>
+
+			<!-- Connection Status: signal state and the previous uplink read from the cookie -->
+			<section>
+				<h2> Connection Status </h2>
+				<article>
+					<h3> Signal Status </h3>
+					<p id="connectionStatus" class="status-signal"> Offline </p>
+				</article>
+				<article>
+					<h3> Last Successful Uplink </h3>
+					<p id="lastOnline"> No uplink records found. </p>
+				</article>
+			</section>
+
+			<!-- Satellite Systems: refresh button and live telemetry filled in by the script -->
+			<section id="systems">
+				<h2> Satellite Systems </h2>
+				<article>
+					<h3> Signal Refresh </h3>
+					<p> Request updated telemetry from the command network. </p>
+					<button id="refreshButton" type="button"> Refresh Telemetry </button>
+				</article>
+				<article>
+					<h3> Local Command Node </h3>
+					<p id="hostInfo"></p>
+				</article>
+				<article>
+					<h3> Communication Port </h3>
+					<p id="portInfo"></p>
+				</article>
+				<article>
+					<h3> Transmission Protocol </h3>
+					<p id="protocolInfo"></p>
+				</article>
+				<article>
+					<h3> Launch Record </h3>
+					<p id="launchInfo"></p>
+				</article>
+			</section>
+			<aside id="mission">
+				<h2> Mission Brief </h2>
+				<p> Deploy the command center through a local web server running on your computer. While the station remains inaccessible to the public internet because it has not been deployed to a hosting provider, the system can establish a local uplink. </p>
+			</aside>
+		</main>
+		<footer>
+			<p> Satellite Relay Network • Training Environment 2026 for Agent carbas9620 </p>
+		</footer>
+	</body>
+</html>

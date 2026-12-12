@@ -1,0 +1,255 @@
+/*
+    Assignment: SDC260 5.4 Performance Assessment - Launch Day
+    Author: Carrnell Baskerville
+    Date: December 12, 2026
+    Purpose: Styles for the Satellite Uplink Command Center. The default theme is
+             Ground Standby Mode: a dark charcoal background with cool blue and
+             cyan text and accents that read as "systems offline". When the script
+             adds the uplink-mode class, the color variables switch to Uplink Mode:
+             a dark background with warm amber and orange accents that read as
+             "systems online".
+*/
+
+/* =========================================
+     CYBER THEME PROVIDED
+     YOU MAY EDIT THIS FILE
+========================================= */
+
+/* =========================================
+     THEME COLORS
+     Ground Standby Mode is the default theme
+========================================= */
+
+:root {
+	--bg: #232629;              /* dark charcoal */
+	--surface: #2c3035;
+	--border: #3e4752;
+	--text: #d6e2ee;            /* cool light gray-blue */
+	--muted: #9fb3c8;           /* steel blue */
+	--accent: #6cc4e8;          /* ice cyan */
+	--accent-strong: #8fa8ff;   /* periwinkle */
+	--glow: rgba(108, 196, 232, 0.25);
+	--button-text: #102029;
+}
+
+/* Uplink Mode: added by JavaScript when the page is served by Live Preview */
+.uplink-mode {
+	--bg: #17110c;              /* dark warm black */
+	--surface: #241a12;
+	--border: #6b4320;
+	--text: #fbe9d4;            /* warm cream */
+	--muted: #e8bf92;           /* soft tan */
+	--accent: #ffad42;          /* amber */
+	--accent-strong: #ff6b35;   /* signal orange */
+	--glow: rgba(255, 173, 66, 0.3);
+	--button-text: #2a1404;
+}
+
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body {
+	font-family: Arial, sans-serif;
+	line-height: 1.6;
+	transition: .5s;
+	background-color: var(--bg);
+	color: var(--text);
+}
+
+header,
+footer {
+	padding: 1.5rem;
+	text-align: center;
+	background-color: var(--surface);
+	border-color: var(--border);
+	transition: .5s;
+}
+
+header {
+	border-bottom: 2px solid var(--accent);
+}
+
+footer {
+	border-top: 2px solid var(--accent);
+	color: var(--muted);
+}
+
+h1,
+h2 {
+	color: var(--accent);
+	letter-spacing: .05em;
+}
+
+h3 {
+	color: var(--accent-strong);
+}
+
+main {
+	max-width: 1000px;
+	margin: auto;
+	padding: 2rem;
+}
+
+section,
+aside {
+	padding: 2rem;
+	margin-bottom: 2rem;
+	background-color: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	box-shadow: 0 0 18px var(--glow);
+	transition: .5s;
+}
+
+article {
+	margin-top: 1.5rem;
+}
+
+article p {
+	color: var(--muted);
+}
+
+/* =========================================
+     NAV
+========================================= */
+
+nav ul {
+	display: flex;
+	justify-content: center;
+	gap: 2rem;
+	list-style: none;
+	margin-top: 1rem;
+}
+
+nav a {
+	text-decoration: none;
+	color: var(--text);
+}
+
+nav a:hover,
+nav a:focus {
+	text-decoration: underline;
+	color: var(--accent);
+}
+
+/* =========================================
+     HERO
+========================================= */
+
+#hero {
+	text-align: center;
+	padding: 4rem 2rem;
+}
+
+.mode-badge {
+	display: inline-block;
+	padding: .25rem 1rem;
+	border: 1px solid var(--accent);
+	border-radius: 999px;
+	color: var(--accent);
+	font-size: .85rem;
+	letter-spacing: .15em;
+	text-transform: uppercase;
+}
+
+#heroTitle {
+	margin-top: 1rem;
+	font-size: 3rem;
+	color: var(--text);
+	text-shadow: 0 0 14px var(--glow);
+}
+
+#heroText {
+	margin-top: 1rem;
+	font-size: 1.1rem;
+	color: var(--muted);
+}
+
+/* =========================================
+     STATUS SIGNAL
+========================================= */
+
+/* Small signal light in front of the connection status */
+.status-signal::before {
+	content: "";
+	display: inline-block;
+	width: .7rem;
+	height: .7rem;
+	margin-right: .5rem;
+	border-radius: 50%;
+	background-color: var(--accent);
+}
+
+.uplink-mode .status-signal {
+	color: var(--accent);
+	font-weight: bold;
+}
+
+.uplink-mode .status-signal::before {
+	animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+	0%,
+	100% {
+		box-shadow: 0 0 0 0 var(--glow);
+	}
+	50% {
+		box-shadow: 0 0 0 .5rem transparent;
+	}
+}
+
+/* =========================================
+     BUTTONS
+========================================= */
+
+button {
+	margin-top: 1rem;
+	padding: 1rem;
+	cursor: pointer;
+	border: none;
+	border-radius: 6px;
+	background-color: var(--accent);
+	color: var(--button-text);
+	font-weight: bold;
+	transition: .3s;
+}
+
+button:hover,
+button:focus {
+	transform: translateY(-2px);
+	background-color: var(--accent-strong);
+}
+
+button:focus-visible,
+nav a:focus-visible {
+	outline: 3px solid var(--text);
+	outline-offset: 3px;
+}
+
+/* =========================================
+     RESPONSIVE
+========================================= */
+
+@media(max-width:768px) {
+
+	nav ul {
+		flex-direction: column;
+	}
+
+	#heroTitle {
+		font-size: 2rem;
+	}
+}
+
+/* Respect users who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+
+	* {
+		animation: none !important;
+		transition: none !important;
+	}
+}
